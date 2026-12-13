@@ -1,151 +1,66 @@
 {
   "name": "ekyc-id-react-native",
-  "version": "0.1.0",
-  "description": "test",
-  "main": "lib/commonjs/index",
-  "module": "lib/module/index",
-  "types": "lib/typescript/index.d.ts",
-  "react-native": "src/index",
-  "source": "src/index",
-  "files": [
-    "src",
-    "lib",
-    "android",
-    "ios",
-    "cpp",
-    "ekyc-id-react-native.podspec",
-    "!lib/typescript/example",
-    "!android/build",
-    "!ios/build",
-    "!**/__tests__",
-    "!**/__fixtures__",
-    "!**/__mocks__"
-  ],
+  "version": "1.1.22",
+  "description": "React Native / Expo SDK for EkycID: on-device document scanning, face scanning and liveness detection.",
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
   "scripts": {
-    "test": "jest",
-    "typescript": "tsc --noEmit",
-    "lint": "eslint \"**/*.{js,ts,tsx}\"",
-    "prepare": "bob build",
-    "release": "release-it",
-    "example": "yarn --cwd example",
-    "bootstrap": "yarn example && yarn && yarn example pods"
+    "build": "node internal/module_scripts/build.js",
+    "clean": "node internal/module_scripts/clean.js",
+    "lint": "eslint src/",
+    "test": "node internal/module_scripts/test.js",
+    "prepare": "node internal/module_scripts/prepare.js",
+    "open:ios": "node internal/module_scripts/open-ios.js",
+    "open:android": "node internal/module_scripts/open-android.js"
   },
   "keywords": [
     "react-native",
-    "ios",
-    "android"
+    "expo",
+    "ekyc",
+    "ocr",
+    "liveness-detection",
+    "face-detection"
   ],
-  "repository": "https://github.com/EKYCSolutions/ekyc-id-react-native.git",
-  "author": "Socret Lee <ml-developer@ekycsolutions.com> (https://www.ekycsolutions.com)",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/EKYCSolutions/ekyc-id-react-native.git/issues"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EKYCSolutions/ekyc-id-monorepo.git",
+    "directory": "ekyc-id-react-native"
   },
-  "homepage": "https://github.com/EKYCSolutions/ekyc-id-react-native.git#readme",
-  "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
-  },
+  "author": "Socret Lee <ml-developer@ekycsolutions.com> (https://ekycsolutions.com)",
+  "license": "UNLICENSED",
+  "homepage": "https://ekycsolutions.com",
   "devDependencies": {
-    "@arkweid/lefthook": "^0.7.7",
-    "@babel/eslint-parser": "^7.18.2",
-    "@commitlint/config-conventional": "^17.0.2",
-    "@react-native-community/eslint-config": "^3.0.2",
-    "@release-it/conventional-changelog": "^5.0.0",
-    "@types/jest": "^28.1.2",
-    "@types/react": "~17.0.21",
-    "@types/react-native": "0.68.0",
-    "commitlint": "^17.0.2",
-    "eslint": "^8.4.1",
-    "eslint-config-prettier": "^8.5.0",
-    "eslint-plugin-prettier": "^4.0.0",
-    "jest": "^28.1.1",
-    "pod-install": "^0.1.0",
-    "prettier": "^2.0.5",
-    "react": "17.0.2",
-    "react-native": "0.68.2",
-    "react-native-builder-bob": "^0.18.3",
-    "release-it": "^15.0.0",
-    "typescript": "^4.5.2"
-  },
-  "resolutions": {
-    "@types/react": "17.0.21"
-  },
-  "peerDependencies": {
-    "react": "*",
-    "react-native": "*"
+    "@babel/core": "^7.26.0",
+    "@react-native/jest-preset": "0.88.1",
+    "@types/jest": "^30.0.0",
+    "@types/react": "~19.3.0",
+    "babel-preset-expo": "~58.0.22",
+    "eslint": "~9.39.4",
+    "eslint-config-universe": "^16.1.2",
+    "expo": "^58.0.21",
+    "expo-audio": "~58.0.12",
+    "jest": "^30.0.0",
+    "jest-expo": "~58.0.13",
+    "prettier": "^3.0.0",
+    "react": "19.3.0",
+    "react-native": "^0.88.2",
+    "react-native-svg": "^15.16.0",
+    "typescript": "~6.0.3"
   },
   "jest": {
-    "preset": "react-native",
-    "modulePathIgnorePatterns": [
-      "<rootDir>/example/node_modules",
-      "<rootDir>/lib/"
+    "preset": "jest-expo",
+    "roots": [
+      "<rootDir>/src"
     ]
   },
-  "commitlint": {
-    "extends": [
-      "@commitlint/config-conventional"
-    ]
+  "peerDependencies": {
+    "expo": ">=58.0.0",
+    "expo-audio": ">=58.0.0",
+    "react": "*",
+    "react-native": ">=0.88.0",
+    "react-native-svg": ">=15.0.0"
   },
-  "release-it": {
-    "git": {
-      "commitMessage": "chore: release ${version}",
-      "tagName": "v${version}"
-    },
-    "npm": {
-      "publish": true
-    },
-    "github": {
-      "release": true
-    },
-    "plugins": {
-      "@release-it/conventional-changelog": {
-        "preset": "angular"
-      }
-    }
-  },
-  "eslintConfig": {
-    "root": true,
-    "parser": "@babel/eslint-parser",
-    "extends": [
-      "@react-native-community",
-      "prettier"
-    ],
-    "rules": {
-      "prettier/prettier": [
-        "error",
-        {
-          "quoteProps": "consistent",
-          "singleQuote": true,
-          "tabWidth": 2,
-          "trailingComma": "es5",
-          "useTabs": false
-        }
-      ]
-    }
-  },
-  "eslintIgnore": [
-    "node_modules/",
-    "lib/"
-  ],
-  "prettier": {
-    "quoteProps": "consistent",
-    "singleQuote": true,
-    "tabWidth": 2,
-    "trailingComma": "es5",
-    "useTabs": false
-  },
-  "react-native-builder-bob": {
-    "source": "src",
-    "output": "lib",
-    "targets": [
-      "commonjs",
-      "module",
-      [
-        "typescript",
-        {
-          "project": "tsconfig.build.json"
-        }
-      ]
-    ]
+  "engines": {
+    "node": ">=20.19.4"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "platforms": ["apple", "android", "web"],
+  "apple": {
+    "modules": [
+      "EkycIdReactNativeModule",
+      "EkycIdDocumentScannerModule",
+      "EkycIdFaceScannerModule",
+      "EkycIdLivenessDetectionModule"
+    ]
+  },
+  "android": {
+    "modules": [
+      "com.ekycsolutions.ekycidreactnative.EkycIdReactNativeModule",
+      "com.ekycsolutions.ekycidreactnative.EkycIdDocumentScannerModule",
+      "com.ekycsolutions.ekycidreactnative.EkycIdFaceScannerModule",
+      "com.ekycsolutions.ekycidreactnative.EkycIdLivenessDetectionModule"
+    ]
+  }
+}
