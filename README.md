@@ -3,7 +3,7 @@
 React Native / Expo SDK for EkycID: on-device document scanning, face scanning and liveness detection,
 plus a client for the EkycID server APIs (OCR, face compare, liveness verification).
 
-The API mirrors the Flutter plugin [`ekyc_id_flutter`](../ekyc-id-flutter): the same components,
+The API mirrors the Flutter plugin [`ekyc_id_flutter`](https://github.com/EKYCSolutions/ekyc-id-flutter): the same components,
 controllers, options, results and enums, with the same names and defaults.
 
 ## Requirements
@@ -14,9 +14,35 @@ controllers, options, results and enums, with the same names and defaults.
 
 ## Install
 
+### From npm
+
 ```sh
 npx expo install ekyc-id-react-native expo-audio expo-asset react-native-svg
 ```
+
+### From GitHub
+
+You can also install the SDK straight from this repository. Pin a release tag (see
+[Releases/Tags](https://github.com/EKYCSolutions/ekyc-id-react-native/tags)) so your builds stay reproducible:
+
+```sh
+npm install github:EKYCSolutions/ekyc-id-react-native#1.1.22
+npx expo install expo-audio expo-asset react-native-svg
+```
+
+Or add it to `package.json` and run `npm install`:
+
+```json
+{
+  "dependencies": {
+    "ekyc-id-react-native": "github:EKYCSolutions/ekyc-id-react-native#1.1.22"
+  }
+}
+```
+
+npm builds the package's TypeScript during install (its `prepare` script), so no extra step is
+needed. Yarn and pnpm accept the same `github:` specifier. To upgrade, change the tag and reinstall.
+Everything below, including the config plugin name, is the same as for the npm install.
 
 Add the config plugin to `app.json`. It adds the JitPack repository that the Android SDK is published on,
 the camera permission, and the iOS camera and microphone usage descriptions:
