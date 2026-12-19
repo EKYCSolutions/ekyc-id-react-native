@@ -13,6 +13,15 @@ import {
   requestCameraPermissionsAsync,
 } from 'ekyc-id-react-native';
 import { useState } from 'react';
+
+import {
+  type DocumentDemoSettings,
+  DocumentResultView,
+  DocumentScannerHud,
+  DocumentScannerSettingsPanel,
+  defaultDocumentDemoSettings,
+  scannableDocuments,
+} from './DocumentScannerDemo';
 import { Button, Image, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 type Screen = 'menu' | 'document' | 'face' | 'liveness' | 'random';
@@ -28,9 +37,14 @@ export default function App() {
   const [apiURL, setApiURL] = useState('');
   const [apiKey, setApiKey] = useState('');
   const [error, setError] = useState<string>();
+  const [docSettings, setDocSettings] = useState<DocumentDemoSettings>(defaultDocumentDemoSettings);
 
   const open = async (next: Screen) => {
     setError(undefined);
+    if (next === 'document' && scannableDocuments(docSettings).length === 0) {
+      setError('Pick at least one document to scan.');
+      return;
+    }
     const permission = await requestCameraPermissionsAsync();
     if (!permission.granted) {
       setError('Camera permission is required.');
@@ -55,9 +69,25 @@ export default function App() {
   if (screen === 'document') {
     return (
       <DocumentScannerView
+        options={{
+          language: docSettings.language,
+          scannableDocuments: scannableDocuments(docSettings),
+          cameraOptions: docSettings.camera,
+        }}
         onDocumentScanned={(main, secondary) => done({ kind: 'document', main, secondary })}
-        renderOverlay={({ frameStatus, currentSide }) => (
-          <DocumentMinimalOverlay options={{ language: 'EN' }} frameStatus={frameStatus} currentSide={currentSide} />
+        renderOverlay={({ frameStatus, currentSide, countDown }) => (
+          <>
+            <DocumentMinimalOverlay options={{ language: docSettings.language }} frameStatus={frameStatus} currentSide={currentSide} />
+            <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
+              <DocumentScannerHud
+                settings={docSettings}
+                frameStatus={frameStatus}
+                currentSide={currentSide}
+                countDown={countDown}
+                onCancel={() => setScreen('menu')}
+              />
+            </View>
+          </>
         )}
       />
     );
@@ -115,17 +145,19 @@ export default function App() {
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.header}>EkycID React Native</Text>
+        {error && <Text style={styles.error}>{error}</Text>}
+        {result && <ResultView result={result} />}
         <Button title="Document scanner" onPress={() => open('document')} />
         <Button title="Face scanner" onPress={() => open('face')} />
         <Button title="Liveness detection" onPress={() => open('liveness')} />
+
+        <DocumentScannerSettingsPanel settings={docSettings} onChange={setDocSettings} />
 
         <Text style={styles.section}>Server-side APIs</Text>
         <TextInput style={styles.input} placeholder="API URL" value={apiURL} onChangeText={setApiURL} autoCapitalize="none" />
         <TextInput style={styles.input} placeholder="API key" value={apiKey} onChangeText={setApiKey} autoCapitalize="none" secureTextEntry />
         <Button title="Liveness with random prompts" onPress={() => open('random')} />
 
-        {error && <Text style={styles.error}>{error}</Text>}
-        {result && <ResultView result={result} />}
       </ScrollView>
     </SafeAreaView>
   );
@@ -133,15 +165,7 @@ export default function App() {
 
 function ResultView({ result }: { result: Result }) {
   if (result.kind === 'document') {
-    return (
-      <View>
-        <Text style={styles.section}>
-          {result.main.documentType} ({result.main.documentImage.size} bytes)
-        </Text>
-        <Image source={{ uri: result.main.documentImage.uri }} style={styles.document} />
-        {result.secondary && <Image source={{ uri: result.secondary.documentImage.uri }} style={styles.document} />}
-      </View>
-    );
+    return <DocumentResultView main={result.main} secondary={result.secondary} />;
   }
   if (result.kind === 'face') {
     return (
@@ -170,6 +194,5 @@ const styles = StyleSheet.create({
   section: { fontSize: 18, marginTop: 20 },
   input: { backgroundColor: '#fff', padding: 10, borderRadius: 4 },
   error: { color: '#c00' },
-  document: { width: '100%', aspectRatio: 1.58, resizeMode: 'contain' },
   face: { width: 160, height: 160, resizeMode: 'contain' },
 });

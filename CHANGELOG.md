@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.24
+
+- Android: landscape support (Android SDK `com.github.EKYCSolutions:ekyc-id-android:1.0.62`). The camera views
+  follow the screen rotation, landscape frames are padded to portrait shape before document detection,
+  and `minDocWidthPercentage` / `maxDocWidthPercentage` / `minFaceWidthPercentage` / `maxFaceWidthPercentage`
+  are now fractions of the camera frame's shorter side, so they mean the same distance in portrait and
+  landscape (portrait behaves as before). iOS landscape support comes with the next iOS SDK release.
+- The example app allows all orientations.
+
 ## 1.1.23
 
 - Fix: front-only scanning (`secondarySide` missing or `null`) no longer fails to start on Android
