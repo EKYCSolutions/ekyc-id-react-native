@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.25
+
+- Android: sharper document captures (Android SDK `com.github.EKYCSolutions:ekyc-id-android:1.0.63`). The
+  scanner now focuses on the centre of the frame (it focused on the top-left corner of the preview) and,
+  when the countdown ends, waits for focus before capturing the document. iOS gets the same fix with the
+  next iOS SDK release.
+
 ## 1.1.24
 
 - Android: landscape support (Android SDK `com.github.EKYCSolutions:ekyc-id-android:1.0.62`). The camera views

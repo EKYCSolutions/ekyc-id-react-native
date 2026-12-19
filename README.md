@@ -26,7 +26,7 @@ You can also install the SDK straight from this repository. Pin a release tag (s
 [Releases/Tags](https://github.com/EKYCSolutions/ekyc-id-react-native/tags)) so your builds stay reproducible:
 
 ```sh
-npm install github:EKYCSolutions/ekyc-id-react-native#1.1.24
+npm install github:EKYCSolutions/ekyc-id-react-native#1.1.25
 npx expo install expo-audio expo-asset react-native-svg
 ```
 
@@ -35,7 +35,7 @@ Or add it to `package.json` and run `npm install`:
 ```json
 {
   "dependencies": {
-    "ekyc-id-react-native": "github:EKYCSolutions/ekyc-id-react-native#1.1.24"
+    "ekyc-id-react-native": "github:EKYCSolutions/ekyc-id-react-native#1.1.25"
   }
 }
 ```
