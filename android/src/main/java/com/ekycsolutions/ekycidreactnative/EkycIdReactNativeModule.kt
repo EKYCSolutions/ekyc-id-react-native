@@ -72,9 +72,9 @@ class EkycIdReactNativeModule : Module() {
 
     // DocumentDetection
 
-    AsyncFunction("documentDetectionInitialize") { _: Map<String, Any?> ->
+    AsyncFunction("documentDetectionInitialize") { options: Map<String, Any?> ->
       documentDetection?.dispose()
-      documentDetection = DocumentDetection(context)
+      documentDetection = DocumentDetection(context, documentScannerCameraOptions(options))
     }
 
     AsyncFunction("documentDetectionSetWhiteList") { whiteList: List<String> ->

@@ -74,11 +74,13 @@ describe('option maps use the keys the native parsers read (Converters.kt / Conv
     expect(map.scannableDocuments[0]).toEqual({ mainSide: 'NATIONAL_ID_0', secondarySide: 'NATIONAL_ID_0_BACK' });
   });
 
-  it('missing secondary side is sent as null', () => {
+  it('missing or null secondary side is left out (Expo rejects nested nulls on Android)', () => {
     const map = documentScannerOptionsToMap(
-      resolveDocumentScannerOptions({ scannableDocuments: [{ mainSide: 'PASSPORT_0' }] })
+      resolveDocumentScannerOptions({
+        scannableDocuments: [{ mainSide: 'PASSPORT_0' }, { mainSide: 'NATIONAL_ID_0', secondarySide: null }],
+      })
     );
-    expect(map.scannableDocuments).toEqual([{ mainSide: 'PASSPORT_0', secondarySide: null }]);
+    expect(map.scannableDocuments).toStrictEqual([{ mainSide: 'PASSPORT_0' }, { mainSide: 'NATIONAL_ID_0' }]);
   });
 
   it('face scanner sends useFrontCamera at the top level', () => {

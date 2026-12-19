@@ -97,14 +97,18 @@ export function documentScannerCameraOptionsToMap(options: DocumentScannerCamera
   };
 }
 
-/** Same keys as DocumentScannerOptions.toMap() in Dart (language stays on the JS side). */
+/**
+ * Same keys as DocumentScannerOptions.toMap() in Dart (language stays on the JS side), except that
+ * a missing secondary side is left out instead of sent as null: Expo's Kotlin converter rejects a
+ * null inside this nested list ("Value is null, expected an Object"). Both native converters treat
+ * the missing key as no secondary side.
+ */
 export function documentScannerOptionsToMap(options: DocumentScannerOptions) {
   return {
     cameraOptions: documentScannerCameraOptionsToMap(options.cameraOptions),
-    scannableDocuments: options.scannableDocuments.map((doc) => ({
-      mainSide: doc.mainSide,
-      secondarySide: doc.secondarySide ?? null,
-    })),
+    scannableDocuments: options.scannableDocuments.map((doc) =>
+      doc.secondarySide ? { mainSide: doc.mainSide, secondarySide: doc.secondarySide } : { mainSide: doc.mainSide }
+    ),
   };
 }
 

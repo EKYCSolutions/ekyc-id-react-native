@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.ekycsolutions.ekycidreactnative'
-version = '1.1.22'
+version = '1.1.23'
 
 // The native EkycID SDK is published on JitPack (same artifact the Flutter plugin uses).
 // Apps also get JitPack via the config plugin (app.plugin.js); this covers bare projects.
@@ -18,7 +18,7 @@ android {
   namespace "com.ekycsolutions.ekycidreactnative"
   defaultConfig {
     versionCode 1
-    versionName "1.1.22"
+    versionName "1.1.23"
     consumerProguardFiles "consumer-rules.pro"
   }
   lintOptions {
@@ -28,5 +28,5 @@ android {
 
 dependencies {
   // Keep in sync with ekyc-id-flutter/android/build.gradle.
-  api 'com.github.EKYCSolutions:ekyc-id-android:1.0.60'
+  api 'com.github.EKYCSolutions:ekyc-id-android:1.0.61'
 }
